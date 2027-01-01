@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margin Blog</title><link rel="stylesheet" href="/style.css"></head>
+<body><header><span>◩　Margin Blog</span><div class="row"><span id="who"></span><button class="secondary" id="logout" hidden>退出</button></div></header>
+<h1>Margin Blog</h1><p>写下实验过程，整理可以复现的技术笔记。</p>
+<div id="notice" role="alert"></div>
+<details id="access" hidden><summary>登录或注册</summary>
+<form id="auth"><label>用户名<input id="name" required maxlength="32" autocomplete="username"></label>
+<label>密码<input id="password" type="password" minlength="8" required autocomplete="current-password"></label>
+<div class="row"><button value="login">登录</button><button value="register" id="register" class="secondary">注册</button></div></form></details>
+
+<details id="compose" hidden><summary id="heading">写文章</summary>
+<form id="editor">
+<label>文章标题<input id="title" required maxlength="100"></label>
+<label>标签<input id="tag" required maxlength="24" value="笔记"></label>
+<label>正文<textarea id="body" rows="8" required maxlength="12000"></textarea></label>
+<div class="row"><button value="publish">发布</button><button value="draft" class="secondary">保存草稿</button><button type="button" class="secondary" id="cancel">取消</button></div>
+</form></details>
+<div class="row"><input type="search" id="search" placeholder="搜索标题、标签或正文" aria-label="搜索文章">
+<select id="filter" aria-label="文章状态"><option value="all">所有文章</option><option value="live">已发布</option><option value="draft">草稿</option></select></div>
+<div id="list"></div>
+
+<script src="/app.js"></script></body></html>
